@@ -4,6 +4,7 @@ cffi==2.0.0
 charset-normalizer==3.4.4
 cryptography==46.0.3
 defusedxml==0.7.1
+dj-database-url==2.1.0
 Django==6.0
 django-cors-headers==4.5.0
 djangorestframework==3.16.1
@@ -12,6 +13,7 @@ djoser==2.3.3
 idna==3.11
 oauthlib==3.3.1
 pillow==12.1.0
+psycopg2-binary==2.9.9
 pycparser==2.23
 PyJWT==2.10.1
 python3-openid==3.2.0
@@ -20,5 +22,6 @@ requests-oauthlib==2.0.0
 social-auth-app-django==5.7.0
 social-auth-core==4.8.3
 sqlparse==0.5.5
+typing_extensions==4.15.0
 urllib3==2.6.2
 webcolors==25.10.0

@@ -1,0 +1,38 @@
+services:
+
+  db:
+    image: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    environment:
+      - POSTGRES_DB=mydb
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+
+  backend:
+    build: ./Kittygram_backend/Kittygram_backend
+    volumes:
+      - ./Kittygram_backend/Kittygram_backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgres://myuser:mypassword@db:5432/mydb
+    depends_on:
+      - db
+
+  frontend:
+      build: ./Kittygram_frontend/Kittygram_frontend
+      volumes:
+        - ./Kittygram_frontend/Kittygram_frontend:/app
+        - /app/node_modules
+      ports:
+        - "3000:3000"
+      stdin_open: true
+      tty: true
+      depends_on:
+        - backend
+
+volumes:
+  postgres_data:
