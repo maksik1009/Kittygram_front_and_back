@@ -1,5 +1,5 @@
 # 1. Используем образ с Node.js
-FROM node:20-slim
+FROM node:18-alpine
 
 # 2. Рабочая директория внутри контейнера
 WORKDIR /app
